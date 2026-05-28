@@ -1,0 +1,14 @@
+services:
+  local-kms:
+    build: .
+    image: local-kms:latest
+    container_name: local-kms
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data
+      - ./seed:/config:ro
+    environment:
+      LOCAL_KMS_REGION: us-east-1
+      LOCAL_KMS_ACCOUNT: "000000000000"
+      LOCAL_KMS_SEED: /config/example.yaml

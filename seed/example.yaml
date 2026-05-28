@@ -1,0 +1,30 @@
+# local-kms seed file
+#
+# Each entry imports a key under a stable KeyId and (optionally) one or more
+# aliases. Paths are resolved relative to this file.
+#
+# Symmetric keys: 32 raw bytes in keyMaterialFile.
+# Asymmetric keys: PEM-encoded private key (PKCS#8, PKCS#1 or SEC1).
+
+keys:
+  - keyId: 00000000-0000-0000-0000-000000000001
+    description: Example symmetric key
+    aliases:
+      - alias/example-symmetric
+    keyUsage: ENCRYPT_DECRYPT
+    keySpec: SYMMETRIC_DEFAULT
+    keyMaterialFile: example-aes-256.bin
+
+  - keyId: 00000000-0000-0000-0000-000000000002
+    description: Example RSA signing key
+    aliases:
+      - alias/example-rsa
+    keyUsage: SIGN_VERIFY
+    privateKeyFile: example-rsa-2048.pem
+
+  - keyId: 00000000-0000-0000-0000-000000000003
+    description: Example ECC signing key
+    aliases:
+      - alias/example-ecdsa
+    keyUsage: SIGN_VERIFY
+    privateKeyFile: example-ecc-p256.pem

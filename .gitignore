@@ -1,0 +1,11 @@
+# Runtime persistence — mounted as a Docker volume.
+data/
+
+# Build artefacts.
+/local-kms
+*.test
+
+# Editor / OS noise.
+.DS_Store
+.idea/
+.vscode/
